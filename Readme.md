@@ -31,6 +31,9 @@ http://18.209.83.55
 
 ## Screenshots
 
+### EC2 Instance (Running)
+
+![EC2 Screenshot](./screenshots/ec2.png)
 
 ### User 1 Login (No Access)
 
