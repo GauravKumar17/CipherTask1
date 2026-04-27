@@ -1,63 +1,73 @@
-# AWS EC2 Static Website Hosting Assignment
+# AWS S3 Static Website Hosting Assignment
+
+## Name
+
+Gaurav Kumar
+
+## Registration Number
+
+12324893
+
+## Deployed Website Link
+
+http://gaurav-websitesite-1.s3-website-us-east-1.amazonaws.com
 
 ## Project Overview
 
-This project demonstrates how to deploy a static website (HTML, CSS, JS) on an AWS EC2 instance and manage access using IAM users with different permission levels.
----
+This project demonstrates the use of Amazon S3 for object storage, static website hosting, version control, and lifecycle management. A static website was deployed using S3, with versioning enabled to manage multiple versions of files, and lifecycle rules configured to optimize storage costs.
 
-## Live Project
+## Features Implemented
 
-**Elastic IP Link:**
-http://18.209.83.55
+### 1. S3 Bucket Creation
 
----
+A new S3 bucket was created with a globally unique name to store website files.
 
+### 2. Versioning
 
-## IAM User Configuration
+Versioning was enabled on the bucket to maintain multiple versions of objects. The same file was uploaded multiple times after modification to demonstrate version control.
 
-### User 1: No Access
+### 3. Static Website Hosting
 
-* Created IAM user with **no permissions**
-* Unable to view EC2 instances
+Static website hosting was enabled in the bucket properties. The index document was configured, and the website was made publicly accessible using bucket permissions.
 
-### 🔹 User 2: EC2 Access
+### 4. Lifecycle Rules
 
-* Created IAM user with policy:
+Lifecycle rules were created to automate storage management:
 
-  * `AmazonEC2FullAccess`
-* Can view and manage EC2 instances
-
----
+* Transitioned objects to Standard-IA storage class after a defined period.
+* Configured deletion of noncurrent object versions after a specified number of days.
 
 ## Screenshots
 
-### EC2 Instance (Running)
+### S3 Bucket Objects
 
-![EC2 Screenshot](./screenshots/ec2.png)
+[S3 Bucket](screenshots/bucket.png)
 
-### User 1 Login (No Access)
+### Versioning Enabled
 
-![User1 Screenshot](./screenshots/user1.png)
+![Versioning](screenshots/versions.png)
 
-### User 2 Login (With EC2 Access)
+### Static Website Hosting
 
-![User2 Screenshot](./screenshots/user2.png)
+![Hosting](screenshots/static.png)
 
----
+### Lifecycle Rule Configuration
+
+![Lifecycle](screenshots/lifecycles.png)
 
 ## Challenges Faced
 
-* Faced SSH connection timeout due to incorrect security group settings
-* Resolved `.pem` key permission issue using:
+* Encountered issues with bucket policy due to Block Public Access settings.
+* Faced permission errors while making the bucket public.
+* Resolved access issues by configuring account-level and bucket-level settings properly.
 
-  ```
-  chmod 400 assign2.pem
-  ```
----
+## Learnings
+
+* Gained understanding of object storage in Amazon S3.
+* Learned how versioning helps maintain file history.
+* Understood how static website hosting works using S3.
+* Explored lifecycle rules for cost optimization and automation.
 
 ## Conclusion
 
-Successfully deployed a static website on AWS EC2 using Nginx and implemented IAM users with different access levels, demonstrating cloud deployment and access control.
-
----
-
+This assignment provided practical experience with AWS S3 services, including hosting a static website, managing object versions, and optimizing storage costs using lifecycle policies.
