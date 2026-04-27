@@ -41,7 +41,7 @@ Lifecycle rules were created to automate storage management:
 
 ### S3 Bucket Objects
 
-[S3 Bucket](screenshots/bucket.png)
+![S3 Bucket](screenshots/bucket.png)
 
 ### Versioning Enabled
 
